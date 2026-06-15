@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghayem × Al Masa Aviation — Marketing Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════════════════════ */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E4C97A;
+  --gold-glow:   rgba(201,168,76,0.35);
+  --white:       #F0F4FF;
+  --text:        #CBD5E8;
+  --muted:       #7A8AA8;
+  --muted2:      rgba(122,138,168,0.6);
+
+  /* glass recipe */
+  --glass-bg:        rgba(8, 14, 32, 0.45);
+  --glass-bg-hover:  rgba(8, 14, 32, 0.62);
+  --glass-border:    rgba(255,255,255,0.08);
+  --glass-border-hi: rgba(201,168,76,0.35);
+  --glass-blur:      18px;
+  --glass-shadow:    0 8px 40px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.05) inset;
+  --glass-shadow-hover: 0 16px 60px rgba(0,0,0,0.7), 0 0 30px rgba(201,168,76,0.12), 0 1px 0 rgba(255,255,255,0.07) inset;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background: #030610;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ════════════════════════════════════════════════════════════
+   CINEMATIC BACKGROUND — FIXED CANVAS
+   This is the key: fixed behind everything so glass has
+   something complex to refract.
+════════════════════════════════════════════════════════════ */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 120% 80% at 50% -10%, #070d1f 0%, #030610 60%);
+  overflow: hidden;
+}
+
+/* Chromatic orbs — the source material for the glass effect */
+.bg-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 20%,  rgba(59,107,200,0.28)  0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 85% 15%,  rgba(120,60,200,0.22)  0%, transparent 60%),
+    radial-gradient(ellipse 45% 35% at 70% 75%,  rgba(201,168,76,0.18)  0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,  rgba(30,100,160,0.20)  0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%,  rgba(80,40,160,0.12)   0%, transparent 60%);
+}
+
+/* Subtle noise grain on top */
+.bg-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════════
+   CONTENT WRAPPER — sits above the fixed canvas
+════════════════════════════════════════════════════════════ */
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ════════════════════════════════════════════════════════════
+   GLASS MIXIN — applied to all panels, cards, nav
+════════════════════════════════════════════════════════════ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.glass:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* ════════════════════════════════════════════════════════════
+   NAV
+════════════════════════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 1rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(3,6,16,0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 1px 0 rgba(201,168,76,0.08), 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  font-weight: 400;
+  text-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+.nav-brand span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ════════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem 5rem;
+  overflow: hidden;
+}
+
+/* Extra hero-local orb for the runway glow */
+.hero-glow {
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(ellipse 80% 70% at 50% 100%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Runway SVG */
+.runway-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.runway-svg {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  opacity: 0.20;
+}
+.runway-path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawRunway 2.8s cubic-bezier(0.4,0,0.2,1) 0.3s forwards;
+}
+.runway-dash {
+  stroke-dasharray: 30 20;
+  stroke-dashoffset: 2000;
+  animation: drawRunway 2.8s cubic-bezier(0.4,0,0.2,1) 0.8s forwards;
+}
+@keyframes drawRunway { to { stroke-dashoffset: 0; } }
+
+/* Hero text */
+.confidential-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 0.35rem 1rem;
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+
+.hero-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.4rem, 8.5vw, 8rem);
+  font-weight: 300;
+  line-height: 1.04;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 1.1s forwards;
+  text-shadow: 0 2px 40px rgba(0,0,0,0.6);
+}
+.hero-title em { font-style: italic; color: var(--gold-light); text-shadow: 0 0 40px rgba(201,168,76,0.4); }
+
+.hero-subtitle {
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  max-width: 460px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 1.3s forwards;
+}
+
+/* Hero meta glass pills */
+.hero-meta {
+  margin-top: 3.5rem;
+  display: flex;
+  gap: 1px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 1.5s forwards;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8,14,32,0.5);
+  box-shadow: var(--glass-shadow);
+}
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.2rem 2.2rem;
+  border-right: 1px solid var(--glass-border);
+}
+.hero-meta-item:last-child { border-right: none; }
+.hero-meta-label {
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+.hero-meta-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.hero-divider {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 3rem auto 0;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.8s forwards;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 2.5s forwards;
+}
+.scroll-hint span {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+.scroll-line {
+  width: 1px; height: 38px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SECTION WRAPPERS — transparent so bg shows through glass
+════════════════════════════════════════════════════════════ */
+.section-wrap {
+  padding: 7rem 2rem;
+}
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+════════════════════════════════════════════════════════════ */
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.12;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.display em { font-style: italic; color: var(--gold-light); }
+.body-text {
+  color: var(--muted);
+  font-weight: 300;
+  max-width: 600px;
+  line-height: 1.85;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SECTION DIVIDERS
+════════════════════════════════════════════════════════════ */
+.full-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  margin: 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   01 — EXECUTIVE SUMMARY
+════════════════════════════════════════════════════════════ */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+.pillar-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.8rem; }
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 2px solid var(--gold);
+  cursor: default;
+}
+.pillar-item.glass:hover { transform: translateX(4px); }
+.pillar-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; opacity: 0.8; }
+.pillar-title { font-weight: 600; color: var(--white); font-size: 0.88rem; margin-bottom: 0.2rem; }
+.pillar-desc { font-size: 0.82rem; color: var(--muted); }
+
+.quote-block {
+  border-left: 2px solid var(--gold);
+  padding: 1.2rem 1.5rem;
+  margin-top: 2rem;
+}
+.quote-block p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.5;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.4);
+}
+
+/* ════════════════════════════════════════════════════════════
+   02 — ABOUT / DIFFERENTIATORS
+════════════════════════════════════════════════════════════ */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-top: 3.5rem;
+}
+.diff-card {
+  padding: 2rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.diff-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.diff-card:hover { transform: translateY(-5px); }
+.diff-card:hover::before { transform: scaleX(1); }
+.diff-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.diff-title { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.diff-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+/* ════════════════════════════════════════════════════════════
+   03 — CAMPAIGN PHASES
+════════════════════════════════════════════════════════════ */
+.phases-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.phases-container::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.08));
+  z-index: 0;
+}
+
+.phase-card {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 2rem;
+  padding: 2.5rem 2.5rem 2.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+  z-index: 1;
+}
+.phase-card:last-child { border-bottom: none; }
+
+.phase-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.phase-dot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: rgba(8,14,32,0.8);
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  position: relative;
+  top: 4px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.phase-card:hover .phase-dot {
+  background: var(--gold);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+.phase-month {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 500;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Phase content glass panel */
+.phase-content-glass {
+  padding: 2rem 2rem;
+  margin: 0;
+}
+
+.phase-tag { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted2); margin-bottom: 0.35rem; }
+.phase-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+.phase-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
+}
+.phase-desc { color: var(--muted); font-size: 0.86rem; margin-bottom: 1.5rem; max-width: 540px; }
+
+.deliverable-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.chip:hover { border-color: var(--glass-border-hi); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+/* ════════════════════════════════════════════════════════════
+   04 — DELIVERABLES TABLE
+════════════════════════════════════════════════════════════ */
+.table-glass {
+  margin-top: 3rem;
+  overflow: hidden;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.data-table thead tr { border-bottom: 1px solid var(--gold); }
+.data-table th {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  background: rgba(201,168,76,0.04);
+}
+.data-table th:not(:first-child) { text-align: center; }
+.data-table td {
+  padding: 0.95rem 1.2rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+  transition: background 0.2s;
+}
+.data-table td:not(:first-child) { text-align: center; color: var(--muted); }
+.data-table tbody tr:hover td { background: rgba(201,168,76,0.04); }
+.data-table tr.total-row td {
+  color: var(--white);
+  font-weight: 600;
+  border-top: 1px solid rgba(201,168,76,0.4);
+  border-bottom: none;
+  background: rgba(201,168,76,0.05);
+}
+.data-table tr.total-row td:not(:first-child) { color: var(--gold); }
+
+/* ════════════════════════════════════════════════════════════
+   05 — FINANCIAL
+════════════════════════════════════════════════════════════ */
+.finance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  align-items: start;
+}
+
+.finance-card { padding: 2rem; }
+.finance-card-title {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.finance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  gap: 1rem;
+}
+.finance-row:last-child { border-bottom: none; }
+.finance-label { font-size: 0.84rem; color: var(--muted); }
+.finance-amount { font-weight: 500; color: var(--white); font-size: 0.88rem; white-space: nowrap; }
+.finance-total {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(201,168,76,0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.finance-total .finance-label { color: var(--white); font-weight: 600; font-size: 0.88rem; }
+.finance-total .finance-amount { color: var(--gold); font-size: 1.15rem; font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+
+/* Grand total — special glass panel with gold glow */
+.grand-total-banner {
+  margin-top: 2rem;
+  padding: 2.2rem 2rem;
+  background: rgba(201,168,76,0.07);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(201,168,76,0.3);
+  box-shadow: 0 0 40px rgba(201,168,76,0.1), 0 8px 32px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  transition: box-shadow 0.35s ease;
+}
+.grand-total-banner:hover {
+  box-shadow: 0 0 60px rgba(201,168,76,0.18), 0 12px 40px rgba(0,0,0,0.6);
+}
+.grand-total-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--white);
+}
+.grand-total-label span {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.grand-total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(201,168,76,0.4);
+}
+
+/* Payment timeline */
+.payment-steps { display: flex; flex-direction: column; gap: 0; margin-top: 2.5rem; }
+.payment-step { display: flex; align-items: stretch; gap: 1.5rem; }
+.payment-step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 30px;
+}
+.payment-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.payment-line { width: 1px; flex: 1; background: rgba(255,255,255,0.06); min-height: 24px; }
+.payment-step:last-child .payment-line { display: none; }
+.payment-step-body {
+  padding: 0 0 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.payment-title { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+.payment-desc { font-size: 0.78rem; color: var(--muted); }
+.payment-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); white-space: nowrap; }
+
+/* ════════════════════════════════════════════════════════════
+   06 — TERMS
+════════════════════════════════════════════════════════════ */
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 3.5rem;
+}
+.term-item { padding: 1.6rem; cursor: default; }
+.term-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.term-text { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+
+/* ════════════════════════════════════════════════════════════
+   07 — NEXT STEPS
+════════════════════════════════════════════════════════════ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2rem;
+  margin-top: 3.5rem;
+}
+.step-cell {
+  padding: 2rem 1.4rem;
+  cursor: default;
+  position: relative;
+}
+.step-cell::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.step-cell:hover::after { transform: scaleX(1); }
+.step-cell:hover { transform: translateY(-4px); }
+.step-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, rgba(201,168,76,0.5), rgba(201,168,76,0.15));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.step-action { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.step-detail { font-size: 0.76rem; color: var(--muted); line-height: 1.65; }
+
+/* ════════════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════════════ */
+.footer {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 240px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.footer-links a {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-legal { font-size: 0.7rem; color: rgba(122,138,168,0.4); letter-spacing: 0.06em; }
+
+/* ════════════════════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 1; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .summary-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .finance-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .phases-container::before { left: 19px; }
+  .phase-card { grid-template-columns: 38px 1fr; }
+  .grand-total-banner { flex-direction: column; }
+  .hero-meta { flex-direction: column; width: auto; }
+  .hero-meta-item { border-right: none; border-bottom: 1px solid var(--glass-border); }
+  .hero-meta-item:last-child { border-bottom: none; }
+}
+@media (max-width: 480px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .section-wrap { padding: 5rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ FIXED BACKGROUND CANVAS ═══════════════════════════ -->
+<div class="bg-canvas" aria-hidden="true"></div>
+
+<!-- ═══ ALL PAGE CONTENT ABOVE THE CANVAS ════════════════ -->
+<div class="page-content">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Ghayem <span>×</span> Al Masa</div>
+  <ul class="nav-links">
+    <li><a href="#summary">Overview</a></li>
+    <li><a href="#about">Agency</a></li>
+    <li><a href="#phases">Campaign</a></li>
+    <li><a href="#financial">Investment</a></li>
+    <li><a href="#nextsteps">Next Steps</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="runway-wrap" aria-hidden="true">
+    <svg class="runway-svg" viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="runway-path" d="M400 500 L200 0" stroke="#C9A84C" stroke-width="1" fill="none"/>
+      <path class="runway-path" d="M500 500 L700 0" stroke="#C9A84C" stroke-width="1" fill="none"/>
+      <path class="runway-dash" d="M450 500 L450 0" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      <line x1="410" y1="490" x2="490" y2="490" stroke="#C9A84C" stroke-width="2" opacity="0.5"/>
+      <line x1="418" y1="475" x2="482" y2="475" stroke="#C9A84C" stroke-width="1.5" opacity="0.35"/>
+    </svg>
+  </div>
+
+  <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center;">
+    <div class="confidential-badge">Confidential Marketing Proposal</div>
+    <div class="hero-tag">Ghayem Marketing Agency &nbsp;·&nbsp; June 2026</div>
+    <h1 class="hero-title">Al Masa<br><em>Aviation</em></h1>
+    <p class="hero-subtitle">A 3-month social media strategy engineered around your September 2026 commercial launch</p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Campaign Period</span>
+        <span class="hero-meta-value">Jul – Sep 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Platforms</span>
+        <span class="hero-meta-value">Facebook · LinkedIn</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Total Investment</span>
+        <span class="hero-meta-value">22,500 LYD </span>
+      </div>
+    </div>
+
+    <div class="hero-divider"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ 01 — EXECUTIVE SUMMARY ════════════════════════════ -->
+<section id="summary">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">01 — Executive Summary</div>
+      <h2 class="display">The moment the<br>market needs to <em>know you</em></h2>
+
+      <div class="summary-grid">
+        <div>
+          <p class="body-text">
+            Al Masa Aviation is entering the market at an exciting moment. Your fleet arrival and crew onboarding in September-October represent a milestone that deserves to be heard — and the weeks before that moment are your greatest opportunity to build anticipation, credibility, and a loyal audience from day one.
+          </p>
+          <div class="quote-block glass" style="margin-top:2rem;">
+            <p>"The weeks before launch are your greatest opportunity — we intend to make the most of them."</p>
+          </div>
+          <p class="body-text" style="margin-top:1.5rem;">
+            Ghayem will serve as your full-service partner — handling strategy, content creation, copywriting, graphic design, video production, community management, and performance reporting throughout the engagement.
+          </p>
+        </div>
+
+        <div>
+          <p style="font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted2); margin-bottom:1rem;">Three Strategic Pillars</p>
+          <ul class="pillar-list">
+            <li class="pillar-item glass">
+              <div class="pillar-icon">✦</div>
+              <div>
+                <div class="pillar-title">Brand Awareness</div>
+                <div class="pillar-desc">Establishing Al Masa Aviation's identity on Facebook and LinkedIn with a consistent, premium visual presence.</div>
+              </div>
+            </li>
+            <li class="pillar-item glass">
+              <div class="pillar-icon">◈</div>
+              <div>
+                <div class="pillar-title">Audience Building</div>
+                <div class="pillar-desc">Growing an engaged community of aviation enthusiasts, business travelers, and industry professionals.</div>
+              </div>
+            </li>
+            <li class="pillar-item glass">
+              <div class="pillar-icon">▲</div>
+              <div>
+                <div class="pillar-title">Pre-Launch Momentum</div>
+                <div class="pillar-desc">Driving excitement toward September through strategic storytelling, countdowns, and cinematic content.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ═══ 02 — ABOUT ════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">02 — About Ghayem</div>
+      <h2 class="display">End-to-end, <em>in-house,</em><br>accountable</h2>
+      <p class="body-text" style="margin-top:1.2rem;">A results-driven creative and digital marketing firm specializing in brand building, social media management, and premium content production for ambitious companies Inside Libya.</p>
+
+      <div class="diff-grid">
+        <div class="diff-card glass">
+          <div class="diff-num">01</div>
+          <div class="diff-title">In-House Production</div>
+          <div class="diff-desc">From concept to published post — strategy, design, video, and copy all under one roof with one accountable team.</div>
+        </div>
+        <div class="diff-card glass">
+          <div class="diff-num">02</div>
+          <div class="diff-title">Business Expertise</div>
+          <div class="diff-desc">Proven experience in Different Fields , luxury, and B2B services — we understand the prestige and precision your brand demands.</div>
+        </div>
+        <div class="diff-card glass">
+          <div class="diff-num">03</div>
+          <div class="diff-title">Bilingual Content</div>
+          <div class="diff-desc">Arabic and English copywriting capability for regional reach across Local and international markets </div>
+        </div>
+        <div class="diff-card glass">
+          <div class="diff-num">04</div>
+          <div class="diff-title">Data-Driven</div>
+          <div class="diff-desc">Monthly performance dashboards, KPI tracking, and competitor benchmarks. Full transparency, every month.</div>
+        </div>
+        <div class="diff-card glass">
+          <div class="diff-num">05</div>
+          <div class="diff-title">Dedicated Manager</div>
+          <div class="diff-desc">A single dedicated account manager throughout the engagement — your direct line, always.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ═══ 03 — PHASES ═══════════════════════════════════════ -->
+<section id="phases">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">03 — 3-Month Strategic Plan</div>
+      <h2 class="display">Three phases.<br>One <em>defining</em> launch.</h2>
+
+      <div class="phases-container">
+
+        <!-- Phase 1 -->
+        <div class="phase-card">
+          <div class="phase-marker">
+            <div class="phase-dot"></div>
+            <div class="phase-month">July</div>
+          </div>
+          <div class="phase-content-glass glass">
+            <div class="phase-tag">Phase 01 — Foundation</div>
+            <h3 class="phase-title">Brand Foundation</h3>
+            <div class="phase-subtitle">"Introducing Al Masa Aviation to the World"</div>
+            <p class="phase-desc">July is about laying the groundwork. We create and optimize your profiles, establish the visual identity and tone of voice, and begin publishing foundational content that tells the world who Al Masa Aviation is.</p>
+            <div class="deliverable-chips">
+              <div class="chip">Profile setup & optimization</div>
+              <div class="chip">Brand style guide</div>
+              <div class="chip">8 static posts</div>
+              <div class="chip">3 short-form videos (60s)</div>
+              <div class="chip">3 LinkedIn articles</div>
+              <div class="chip">Community management</div>
+              <div class="chip">Monthly performance report</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-card">
+          <div class="phase-marker">
+            <div class="phase-dot"></div>
+            <div class="phase-month">August</div>
+          </div>
+          <div class="phase-content-glass glass">
+            <div class="phase-tag">Phase 02 — Engagement</div>
+            <h3 class="phase-title">Building Buzz</h3>
+            <div class="phase-subtitle">"Building Community & Generating Buzz"</div>
+            <p class="phase-desc">August shifts gear to engagement. Content becomes more interactive — polls, industry insights, recruitment teaser campaigns, and "coming soon" messaging that primes your audience for September. Paid amplification begins.</p>
+            <div class="deliverable-chips">
+              <div class="chip">8 static posts</div>
+              <div class="chip">3 short-form videos</div>
+              <div class="chip">3 LinkedIn articles</div>
+              <div class="chip">Interactive post series</div>
+              <div class="chip">Facebook Boost campaigns</div>
+              <div class="chip">Recruitment teaser campaign</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-card">
+          <div class="phase-marker">
+            <div class="phase-dot" style="background:var(--gold); box-shadow: 0 0 16px var(--gold-glow);"></div>
+            <div class="phase-month">September</div>
+          </div>
+          <div class="phase-content-glass glass" style="border-color: rgba(201,168,76,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 30px rgba(201,168,76,0.08), 0 1px 0 rgba(255,255,255,0.06) inset;">
+            <div class="phase-tag">Phase 03 — Launch</div>
+            <h3 class="phase-title">We Have Arrived</h3>
+            <div class="phase-subtitle">"Al Masa Aviation Takes Flight"</div>
+            <p class="phase-desc">September is the main event. Fleet arrival and crew onboarding deserve premium, cinematic content. We produce a full launch campaign across both platforms, coordinate real-time event content, and deliver a launch moment that makes maximum impact.</p>
+            <div class="deliverable-chips">
+              <div class="chip">12 static posts</div>
+              <div class="chip">Fleet arrival production day</div>
+              <div class="chip">Cinematic fleet reveal (60–90s)</div>
+              <div class="chip">Crew welcome brand story (2 min)</div>
+              <div class="chip">7-day launch countdown series</div>
+              <div class="chip">2 LinkedIn articles</div>
+              <div class="chip">Paid launch amplification</div>
+              <div class="chip">Full 3-month wrap-up report</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ═══ 04 — DELIVERABLES ════════════════════════════════ -->
+<section id="deliverables">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">04 — Content Delivery Summary</div>
+      <h2 class="display">What you<br>receive, <em>in full</em></h2>
+
+      <div class="table-glass glass">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th>July</th>
+              <th>August</th>
+              <th>September</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Static Designed Posts</td><td>8</td><td>8</td><td>12</td><td>28</td></tr>
+            <tr><td>Short-Form Videos (≤90 sec)</td><td>3</td><td>3</td><td>2</td><td>8</td></tr>
+            <tr><td>Premium Videos (1–2 min)</td><td>—</td><td>-</td><td>2 cinematic</td><td>2</td></tr>
+            <tr><td>LinkedIn Articles</td><td>3</td><td>3</td><td>2</td><td>8</td></tr>
+            <tr><td>Interactive / Poll Posts</td><td>2</td><td>3</td><td>3</td><td>8</td></tr>
+            <tr><td>On-Site Production Day</td><td>—</td><td>—</td><td>1 full day</td><td>1 day</td></tr>
+            <tr><td>Performance Reports</td><td>✓</td><td>✓</td><td>✓ Full wrap-up</td><td>3</td></tr>
+            <tr class="total-row"><td>Posts per week </td><td>3–4</td><td>3–4</td><td>Up to 5</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ═══ 05 — FINANCIAL ═══════════════════════════════════ -->
+<section id="financial">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">05 — Financial Proposal</div>
+      <h2 class="display">A transparent,<br><em>structured</em> investment</h2>
+      <p class="body-text" style="margin-top:1rem;">All fees quoted in USD. Advertising and media spend billed separately at cost. Prices exclusive of applicable VAT.</p>
+
+      <div class="finance-grid">
+        <div class="finance-card glass">
+          <div class="finance-card-title">Monthly Retainer Fees</div>
+          <div class="finance-row"><span class="finance-label">Social Media Management</span><span class="finance-amount"></span></div>
+          <div class="finance-row"><span class="finance-label">Graphic Design</span><span class="finance-amount"></span></div>
+          <div class="finance-row"><span class="finance-label">Video Production</span><span class="finance-amount"></span></div>
+          <div class="finance-row"><span class="finance-label">Copywriting (AR + EN)</span><span class="finance-amount"></span></div>
+          <div class="finance-row"><span class="finance-label">Reporting & Analytics</span><span class="finance-amount"></span></div>
+          <div class="finance-row"><span class="finance-label">Account Management</span><span class="finance-amount"></span></div>
+          <div class="finance-total">
+            <span class="finance-label">Monthly Subtotal</span>
+            <span class="finance-amount">7500 / mo</span>
+          </div>
+          <div style="margin-top:0.5rem; text-align:right;">
+            <span style="font-size:0.74rem; color:var(--muted);">× 3 months = </span>
+            <span style="font-size:0.9rem; color:var(--gold);">22500 </span>
+          </div>
+        </div>
+
+        <div>
+          <div class="finance-card glass">
+            <div class="finance-card-title">One-Time & Project Fees</div>
+            <div class="finance-row"><span class="finance-label">Profile Setup & Brand Style Guide</span><span class="finance-amount"></span></div>
+            <div class="finance-row"><span class="finance-label">September On-Site Production Day</span><span class="finance-amount"></span></div>
+            <div class="finance-row"><span class="finance-label">Premium Cinematic Videos ×2</span><span class="finance-amount"></span></div>
+            <div class="finance-total">
+              <span class="finance-label">One-Time Subtotal</span>
+              <span class="finance-amount">Free </span>
+            </div>
+          </div>
+
+          <div class="grand-total-banner">
+            <div class="grand-total-label">
+              Total Investment
+              <span>July – September 2026</span>
+            </div>
+            <div class="grand-total-amount"> 22500 </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Schedule -->
+      <div style="margin-top:4rem;">
+        <div class="eyebrow" style="margin-bottom:1.5rem;">Payment Schedule</div>
+        <div class="payment-steps">
+          <div class="payment-step">
+            <div class="payment-step-left"><div class="payment-dot"></div><div class="payment-line"></div></div>
+            <div class="payment-step-body">
+              <div><div class="payment-title">Invoice #1 — Due June 30</div><div class="payment-desc">Profile setup + Brand Guide + July Retainer</div></div>
+              <div class="payment-amount"> 7500 </div>
+            </div>
+          </div>
+          <div class="payment-step">
+            <div class="payment-step-left"><div class="payment-dot"></div><div class="payment-line"></div></div>
+            <div class="payment-step-body">
+              <div><div class="payment-title">Invoice #2 — Due July 31</div><div class="payment-desc">August Retainer</div></div>
+              <div class="payment-amount">7500 </div>
+            </div>
+          </div>
+          <div class="payment-step">
+            <div class="payment-step-left"><div class="payment-dot" style="background:var(--gold);"></div><div class="payment-line"></div></div>
+            <div class="payment-step-body">
+              <div><div class="payment-title">Invoice #3 — Due Aug 31</div><div class="payment-desc">September Retainer + Production Day + Launch Videos</div></div>
+              <div class="payment-amount"> 7500 </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ═══ 06 — TERMS ═══════════════════════════════════════ -->
+<section id="terms">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">06 — Terms & Conditions</div>
+      <h2 class="display">Straightforward.<br><em>Transparent.</em></h2>
+      <div class="terms-grid">
+        <div class="term-item glass"><div class="term-title">Proposal Validity</div><div class="term-text">Valid for 30 days from date of issue (June 2025). Prices and deliverables are subject to revision after this period.</div></div>
+        <div class="term-item glass"><div class="term-title">Revision Policy</div><div class="term-text">Each deliverable includes up to 2 rounds of revisions. Additional rounds billed at 80/hour.</div></div>
+        <div class="term-item glass"><div class="term-title">Intellectual Property</div><div class="term-text">All content created becomes the full property of Al Masa Aviation upon receipt of final payment for that month's invoice.</div></div>
+        <div class="term-item glass"><div class="term-title">Advertising Budget</div><div class="term-text">Paid Ads is managed By Al masa </div></div>
+        <div class="term-item glass"><div class="term-title">Client Responsibilities</div><div class="term-text">Timely provision of assets within 48 hours of request, social media account access, and confirmation of on-site access in September.</div></div>
+        <div class="term-item glass"><div class="term-title">Cancellation</div><div class="term-text">Either party may terminate with 14 days written notice. Work completed up to termination date will be invoiced accordingly.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 — NEXT STEPS ══════════════════════════════════ -->
+<section id="nextsteps">
+  <div class="section-wrap">
+    <div class="section-inner reveal">
+      <div class="eyebrow">07 — Next Steps</div>
+      <h2 class="display">Ready to<br><em>take flight</em></h2>
+      <div class="steps-grid">
+        <div class="step-cell glass"><div class="step-number">01</div><div class="step-action">Proposal Approval</div><div class="step-detail">Al Masa Aviation reviews and approves this proposal</div></div>
+        <div class="step-cell glass"><div class="step-number">02</div><div class="step-action">Contract Signing</div><div class="step-detail">Service agreement signed by both parties</div></div>
+        <div class="step-cell glass"><div class="step-number">03</div><div class="step-action">Kick-off Payment</div><div class="step-detail">Invoice #1 settled — profile setup + brand guide + July retainer</div></div>
+        <div class="step-cell glass"><div class="step-number">04</div><div class="step-action">Kick-off Meeting</div><div class="step-detail">60-minute strategy session to align on brand voice, goals, and access</div></div>
+        <div class="step-cell glass" style="border-color: rgba(201,168,76,0.2);"><div class="step-number">05</div><div class="step-action">Content Begins</div><div class="step-detail">First posts scheduled to go live by July 7, 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-logo">Ghayem Marketing Agency</div>
+  <div class="footer-tagline">Taking Al Masa to new heights.</div>
+  <div class="footer-links">
+    <a href="mailto:info@ghayem.ly">info@ghayem.ly</a>
+    <span style="color:rgba(255,255,255,0.1);">·</span>
+    <a href="https://www.ghayem.ly">www.ghayem.ly</a>
+  </div>
+  <div class="footer-legal">CONFIDENTIAL — Prepared exclusively for Al Masa Aviation · June 2026 · May not be shared without written consent from Ghayem Marketing Agency</div>
+</footer>
+
+</div><!-- /page-content -->
+
+<script>
+  // Scroll reveal with stagger for grids
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(el => io.observe(el));
+
+  // Stagger children inside reveal containers
+  function staggerChildren(selector, delay) {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      el.style.transitionDelay = `${i * delay}s`;
+    });
+  }
+  staggerChildren('.diff-card', 0.07);
+  staggerChildren('.step-cell', 0.08);
+  staggerChildren('.term-item', 0.06);
+  staggerChildren('.pillar-item', 0.1);
+</script>
+
+</body>
+</html>
